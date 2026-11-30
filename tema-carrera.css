@@ -1,43 +1,46 @@
 /* Tema "carrera": va DESPUÉS de sorteo.css y lo pisa. Vidrio oscuro sobre la portada del reel,
-   el amarillo y el naranja del reel como acento (sorteo.json → tema), y tipografía condensada
-   para títulos y números. Sirve para sortear.html y verificar.html. */
+   tipografía condensada para títulos y números. Sirve para sortear.html y verificar.html.
+   Paleta sacada de la miniatura del reel Df2pJA5T_RQ (GRIDX): negro de la pista de noche, crema
+   de las letras, rojo-naranja de la X como acento (sorteo.json → tema; los tintes derivan de
+   --accent con color-mix, así que cambiar el tema alcanza) y el teal del volante para "verificado". */
 :root{
-  --bg:#0b0b0e; --card:rgba(18,18,23,.74); --border:rgba(255,255,255,.09); --txt:#f5f5f7;
-  --muted:#a6a6b0; --accent:#ffc21a; --accent2:#ff6b00; --ok:#3ddc84; --warn:#ffb340; --err:#ff6b62;
-  --gold:var(--accent); --gold-bg:rgba(255,194,26,.07); --gold-bd:rgba(255,194,26,.42);
-  --silver:#d9dce4; --silver-bg:rgba(255,255,255,.035); --silver-bd:rgba(255,255,255,.12);
+  --bg:#07090a; --card:rgba(16,19,20,.76); --border:rgba(243,239,226,.10); --txt:#f3efe2;
+  --muted:#aaa28d; --accent:#e8582f; --accent2:#d9462a; --ok:#4fc2b2; --warn:#e6d6a0; --err:#ff6b5e;
+  --ink:#120806;
+  --gold:var(--accent); --gold-bg:color-mix(in srgb,var(--accent) 8%,transparent); --gold-bd:color-mix(in srgb,var(--accent) 45%,transparent);
+  --silver:#ddd8ca; --silver-bg:rgba(243,239,226,.035); --silver-bd:rgba(243,239,226,.12);
   --hueco:rgba(0,0,0,.34);
   --sombra:0 1px 0 rgba(255,255,255,.04) inset,0 24px 50px -30px rgba(0,0,0,.95);
   --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
 }
 body{background:var(--bg);font-family:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-/* Fondo: la portada del reel desenfocada, apagada hacia abajo, con un halo cálido arriba. */
+/* Fondo: la portada del reel desenfocada, apagada hacia abajo, con un halo del acento arriba. */
 body::before{content:"";position:fixed;inset:-40px;z-index:-2;
   background:var(--fondo) center 30%/cover no-repeat,var(--bg);
-  filter:blur(26px) saturate(1.25) brightness(.62);transform:scale(1.06)}
+  filter:blur(26px) saturate(1.15) brightness(.6);transform:scale(1.06)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(900px 420px at 50% -8%,rgba(255,170,30,.22),transparent 70%),
-             linear-gradient(180deg,rgba(11,11,14,.35) 0%,rgba(11,11,14,.82) 42%,rgba(11,11,14,.97) 100%)}
+  background:radial-gradient(900px 420px at 50% -8%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%),
+             linear-gradient(180deg,rgba(7,9,10,.35) 0%,rgba(7,9,10,.82) 42%,rgba(7,9,10,.97) 100%)}
 .wrap{max-width:880px}
 .card{background:var(--card);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border-radius:20px;padding:20px}
 .link{color:var(--accent)}
 code{background:var(--hueco)}
 
 /* ---- Barra de marca ---- */
-.marca{background:rgba(14,14,18,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:14px}
-.marca .logo .pin{background:linear-gradient(140deg,var(--accent),var(--accent2));color:#1b1200}
-.marca .sello{color:var(--ok);border-color:rgba(61,220,132,.35);background:rgba(61,220,132,.08)}
+.marca{background:rgba(9,11,12,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:14px}
+.marca .logo .pin{background:linear-gradient(140deg,var(--accent),var(--accent2));color:var(--ink)}
+.marca .sello{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 38%,transparent);background:color-mix(in srgb,var(--ok) 9%,transparent)}
 
 /* ---- Cabecera común ---- */
 header .org{color:var(--accent);font-family:var(--display);font-weight:700;letter-spacing:2px}
 h1{font-family:var(--display);font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.2px;line-height:1}
 h2{font-family:var(--display);font-size:21px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
-h2 .n{background:linear-gradient(140deg,var(--accent),var(--accent2));color:#1b1200;font-family:system-ui,sans-serif}
+h2 .n{background:linear-gradient(140deg,var(--accent),var(--accent2));color:var(--ink);font-family:system-ui,sans-serif}
 
 /* ---- Hero ---- */
 .hero{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;margin:6px 0 18px}
 .poster{position:relative;display:block;border-radius:18px;overflow:hidden;aspect-ratio:9/16;
-  box-shadow:0 0 0 2px rgba(255,194,26,.55),0 26px 50px -22px rgba(0,0,0,.9);transform:rotate(-2.5deg);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--txt) 70%,transparent),0 26px 50px -22px rgba(0,0,0,.9);transform:rotate(-2.5deg);
   transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
 .poster:hover{transform:rotate(0) scale(1.03)}
 .poster img{width:100%;height:100%;object-fit:cover;display:block}
@@ -47,7 +50,7 @@ h2 .n{background:linear-gradient(140deg,var(--accent),var(--accent2));color:#1b1
 .hero h1{font-size:clamp(34px,7.4vw,62px);margin:6px 0 10px;text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .hero h1 em{font-style:inherit;background:linear-gradient(92deg,var(--accent),var(--accent2));
   -webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .premio{font-size:15px;color:#d7d7de;max-width:560px}
+.hero .premio{font-size:15px;color:#ddd8ca;max-width:560px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:-4px;grid-column:2}
 .chip{display:inline-flex;align-items:baseline;gap:6px;padding:7px 12px;border-radius:999px;font-size:13px;color:var(--muted);
   background:rgba(0,0,0,.38);border:1px solid var(--border)}
@@ -61,15 +64,15 @@ h2 .n{background:linear-gradient(140deg,var(--accent),var(--accent2));color:#1b1
 
 /* ---- Bandera a cuadros (divisor) ---- */
 .cuadros{height:12px;border-radius:3px;margin:0 0 16px;opacity:.9;
-  background:repeating-conic-gradient(#f5f5f7 0 25%,#111 0 50%) 0 0/12px 12px;
+  background:repeating-conic-gradient(var(--txt) 0 25%,var(--bg) 0 50%) 0 0/12px 12px;
   -webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
 
 /* ---- Largada: semáforo + reloj ---- */
 .largada{text-align:center;padding:24px 18px 22px;overflow:hidden;position:relative}
 .semaforo{display:inline-flex;gap:clamp(6px,2vw,12px);padding:12px clamp(10px,3vw,18px);border-radius:16px;
-  background:linear-gradient(180deg,#1b1b20,#0d0d10);border:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(180deg,#191c1d,#0b0d0e);border:1px solid rgba(255,255,255,.08);
   box-shadow:0 18px 30px -18px #000,inset 0 1px 0 rgba(255,255,255,.06);margin-bottom:16px}
-.col{display:flex;flex-direction:column;gap:7px;padding:7px;border-radius:11px;background:#060608}
+.col{display:flex;flex-direction:column;gap:7px;padding:7px;border-radius:11px;background:#040506}
 .luz{width:clamp(22px,6vw,34px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a1414,#1a0707 70%);
   box-shadow:inset 0 2px 5px rgba(0,0,0,.8);transition:background .08s,box-shadow .08s}
 .col.on .luz{background:radial-gradient(circle at 35% 30%,#ff8a80,#ff1f1f 45%,#a10000 100%);
@@ -86,8 +89,8 @@ h2 .n{background:linear-gradient(140deg,var(--accent),var(--accent2));color:#1b1
 .cuando-txt b{color:var(--txt)}
 .btn-go{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;min-width:260px;
   padding:17px 34px;border:0;border-radius:16px;cursor:pointer;overflow:hidden;
-  font-family:var(--display);font-size:25px;font-weight:800;font-style:italic;letter-spacing:.6px;text-transform:uppercase;color:#1b1200;
-  background:linear-gradient(100deg,var(--accent),var(--accent2));box-shadow:0 16px 34px -14px rgba(255,120,0,.85);
+  font-family:var(--display);font-size:25px;font-weight:800;font-style:italic;letter-spacing:.6px;text-transform:uppercase;color:var(--ink);
+  background:linear-gradient(100deg,var(--accent),var(--accent2));box-shadow:0 16px 34px -14px color-mix(in srgb,var(--accent2) 85%,transparent);
   transition:transform .12s,filter .2s,box-shadow .2s}
 .btn-go::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
   transform:translateX(-120%);animation:brillo 2.8s ease-in-out infinite}
@@ -117,10 +120,10 @@ h2 .n{background:linear-gradient(140deg,var(--accent),var(--accent2));color:#1b1
 .slot .cuerpo{min-width:0;flex:1}
 .rodillo{height:30px;overflow:hidden;-webkit-mask:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
 .rodillo ul{list-style:none;margin:0;padding:0;will-change:transform}
-.rodillo li{height:30px;line-height:30px;font-weight:800;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c9c9d1}
+.rodillo li{height:30px;line-height:30px;font-weight:800;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cfc9b9}
 .slot .det{font-size:12.5px;color:var(--muted);margin-top:3px;min-height:18px}
-.slot.won{border-color:var(--gold-bd);background:linear-gradient(100deg,rgba(255,194,26,.13),rgba(255,107,0,.06) 60%,rgba(18,18,23,.7));
-  box-shadow:0 0 0 1px rgba(255,194,26,.25),0 18px 40px -22px rgba(255,140,0,.7)}
+.slot.won{border-color:var(--gold-bd);background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 16%,transparent),color-mix(in srgb,var(--accent2) 7%,transparent) 60%,rgba(16,19,20,.72));
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 28%,transparent),0 18px 40px -22px color-mix(in srgb,var(--accent2) 70%,transparent)}
 .slot.won .pos{background:linear-gradient(160deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .slot.won .rodillo{-webkit-mask:none;mask:none}
 .slot.won .rodillo li{color:var(--txt)}
@@ -141,24 +144,24 @@ h2 .n{background:linear-gradient(140deg,var(--accent),var(--accent2));color:#1b1
 
 /* ---- Código del sorteo ---- */
 .codigo .val{border:1px solid var(--gold-bd);background:rgba(0,0,0,.45);color:var(--accent);letter-spacing:.5px;
-  box-shadow:0 0 0 4px rgba(255,194,26,.06)}
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 7%,transparent)}
 .acciones{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .btn-ghost{background:rgba(255,255,255,.05);border-color:var(--border);border-radius:11px}
 .btn-ghost:hover{border-color:var(--gold-bd)}
-.btn-ghost.fuerte{background:linear-gradient(100deg,var(--accent),var(--accent2));color:#1b1200;border:0;font-weight:800}
+.btn-ghost.fuerte{background:linear-gradient(100deg,var(--accent),var(--accent2));color:var(--ink);border:0;font-weight:800}
 
 /* ---- Cómo funciona ---- */
 .pasos{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;counter-reset:p}
-.pasos li{counter-increment:p;padding:14px;border-radius:14px;background:var(--hueco);border:1px solid var(--border);font-size:13.5px;color:#cfcfd6}
+.pasos li{counter-increment:p;padding:14px;border-radius:14px;background:var(--hueco);border:1px solid var(--border);font-size:13.5px;color:#d6d1c2}
 .pasos li::before{content:counter(p);display:block;font-family:var(--display);font-weight:800;font-style:italic;font-size:28px;line-height:1;margin-bottom:6px;
   background:linear-gradient(160deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .pasos b{color:var(--txt)}
 
 /* ---- Piezas de sorteo.css en el tema ---- */
 .dato{background:var(--hueco)}
-.dato.destaca{border-color:var(--gold-bd);background:rgba(255,194,26,.07)}
+.dato.destaca{border-color:var(--gold-bd);background:var(--gold-bg)}
 .dato.destaca b{color:var(--accent)}
-.btn-main{color:#1b1200;background:linear-gradient(100deg,var(--accent),var(--accent2));box-shadow:0 12px 30px -14px rgba(255,120,0,.8)}
+.btn-main{color:var(--ink);background:linear-gradient(100deg,var(--accent),var(--accent2));box-shadow:0 12px 30px -14px color-mix(in srgb,var(--accent2) 80%,transparent)}
 .tarjeta{background:var(--card)}
 .buscar input:focus,.entrada:focus{outline-color:var(--accent)}
 .banner{border-radius:14px}
@@ -173,16 +176,16 @@ details.card summary{font-family:var(--display);font-size:19px;text-transform:up
 }
 
 /* ---- Modo ensayo (?prueba): que ningún resultado de práctica se pueda confundir con el real ---- */
-.modo-prueba .marca .sello{color:var(--warn);border-color:rgba(255,179,64,.45);background:rgba(255,179,64,.1)}
+.modo-prueba .marca .sello{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent);background:color-mix(in srgb,var(--warn) 10%,transparent)}
 .modo-prueba #zonaResultado::before,.modo-prueba #cardResultado::before{content:"ENSAYO · ESTE RESULTADO NO VALE";display:block;text-align:center;
-  font-family:var(--display);font-weight:800;letter-spacing:2px;font-size:15px;color:#1b1200;background:var(--warn);border-radius:10px;padding:8px;margin:26px 0 0}
+  font-family:var(--display);font-weight:800;letter-spacing:2px;font-size:15px;color:var(--ink);background:var(--warn);border-radius:10px;padding:8px;margin:26px 0 0}
 .modo-prueba #cardResultado::before{margin:0 0 14px}
 .modo-prueba .slot.won{border-style:dashed}
 
 /* ---- Sello "sorteado en vivo" con la hora del toque ---- */
 .envivo{display:flex;align-items:center;justify-content:center;gap:9px;margin:28px auto 0;width:max-content;max-width:100%;
-  padding:9px 18px;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12);
+  padding:9px 18px;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid rgba(243,239,226,.12);
   font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:.6px;text-transform:uppercase;font-variant-numeric:tabular-nums}
-.envivo .punto{width:10px;height:10px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 0 rgba(255,59,48,.7);animation:latido 1.4s infinite}
-@keyframes latido{70%{box-shadow:0 0 0 9px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}
+.envivo .punto{width:10px;height:10px;border-radius:50%;background:#e8352a;box-shadow:0 0 0 0 rgba(232,53,42,.7);animation:latido 1.4s infinite}
+@keyframes latido{70%{box-shadow:0 0 0 9px rgba(232,53,42,0)}100%{box-shadow:0 0 0 0 rgba(232,53,42,0)}}
 @media (prefers-reduced-motion:reduce){.envivo .punto{animation:none}}

@@ -1,41 +1,46 @@
 {
-  "titulo": "5 lugares para correr en karts en Zárate",
-  "premio": "Una jornada en el Kartódromo Internacional de Zárate el 18/10: karts de 13 HP en un circuito de 800 m, con vuelta de reconocimiento, 3 vueltas de clasificación, 16 de carrera y transmisión en vivo.",
+  "titulo": "Sorteo 5 plazas en Kartings GridX",
+  "premio": "5 plazas en Kartings GridX",
   "organizador": "@damiancivale",
-  "reel": "https://www.instagram.com/reel/DdhWb7-slMg/",
-  "mediaId": "17874002127582693",
+  "reel": "https://www.instagram.com/reel/Df2pJA5T_RQ/",
+  "mediaId": "17908841484599317",
   "ganadores": 5,
   "suplentes": 5,
   "cadena": "quicknet",
-  "fondo": "fondo-karts.jpg",
+  "fondo": "fondo-Df2pJA5T_RQ.jpg",
   "tema": {
-    "acento": "#ffc21a",
-    "acento2": "#ff6b00"
+    "acento": "#e8582f",
+    "acento2": "#d9462a"
   },
   "repo": "https://github.com/xdapx/sorteo-ig-comentarios",
   "pages": "https://xdapx.github.io/sorteo-ig-comentarios/",
   "requisitos": [
-    "comentar en el reel antes del cierre",
+    "comentar en el reel hasta el 30/11/2026 a las 16:45 inclusive (hora argentina); cuentan también las respuestas dentro de un hilo",
     "seguir a @damiancivale",
-    "seguir a @torneoskartzn"
+    "seguir a @gridxkart"
   ],
-  "reemplazos": "Se sortea en vivo: vale el resultado del toque hecho en el vivo, cuya ronda de drand tiene la hora del vivo. Después se controla a mano que cada ganador siga a las dos cuentas; si alguno no cumple, pasa al siguiente suplente en orden y se publica el motivo.",
+  "reemplazos": "Se sortea en vivo: vale el resultado del toque hecho en el vivo, cuya ronda de drand tiene la hora del vivo. Nadie gana dos veces. Si un ganador no cumple los requisitos, pasa al siguiente suplente en orden y se publica el motivo.",
   "anuncio": "",
   "archivo": {
     "participantes": "",
     "sorteo": ""
   },
+  "pendiente": {
+    "premio": "LISTO: 5 plazas en Kartings GridX",
+    "corte": "LISTO: 2026-11-30T16:45:59-03:00 (incluye todo el minuto 16:45)",
+    "vivo": "LISTO: vivo el 2026-11-30 a las 19:00 (hora argentina), fechaSorteo 2026-11-30T19:00:00-03:00"
+  },
   "participantes": "participantes.json",
-  "participantesSha256": "226f336fec3e874409834e10c1616541ff1b21aa4c8c34c4d181965e2a673035",
+  "participantesSha256": "792caa78c49c38bd0ba731b18c328739056c3a62c547f3bc2102a7e2bfa100ab",
   "evidencia": "evidencia.json",
-  "evidenciaSha256": "f9f19dbbd722a0a50ae60abac0f4d65947235ff0446b5510cc4fcd4e7512eac8",
-  "csvSha256": "021048649e3269dced0f068c72eb1544f220e1b0dbf2431560e72b44c428a41a",
+  "evidenciaSha256": "8794c82e8a1a3b7e7070d803cfc107f15dc0e94c095c46b8c074c70ebbfaf5b1",
+  "csvSha256": "81f267ef2152cb1d3656a0fee9b49a3608ed3529c968e6c4661537a6ec8fccfc",
   "criterio": "por-comentario",
   "minLikes": null,
   "likes": "",
   "likesSha256": "",
-  "fechaSorteo": "2026-10-11T13:24:00-03:00",
-  "ronda": 32977492,
+  "fechaSorteo": "2026-11-30T19:00:00-03:00",
+  "ronda": 34424212,
   "prueba": false,
   "modo": "vivo"
 }

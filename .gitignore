@@ -21,3 +21,9 @@ sorteo-artifact.html
 
 # Estado del sorteo del Alpine, guardado antes del de karts (lleva datos personales)
 alpine/
+
+# Bajada del reel Df2pJA5T_RQ (30/11): comentarios crudos con usuarios y texto, nunca se publica
+reel-Df2pJA5T_RQ/
+
+# Estado del sorteo de karts (11/10), archivado antes del sorteo del reel Df2pJA5T_RQ (lleva datos personales)
+karts/
