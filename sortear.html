@@ -37,12 +37,12 @@
   <section class="card largada" id="cardSorteo">
     <div class="cuadros" aria-hidden="true"></div>
     <div class="semaforo" id="semaforo" aria-hidden="true"></div>
-    <!-- La ronda no se muestra acá: se fijó antes del vivo y su hora confunde a quien mira en vivo.
+    <!-- La ronda no se muestra acá: la fija cada toque y la de sorteo.json (la mínima) confunde a quien mira en vivo.
          Va abajo, en los datos técnicos del resultado. -->
     <div class="cuando-txt"><span id="cantidades"></span> · azar público de drand<span class="hidden"><b id="ronda"></b><span id="fechaRonda"></span></span></div>
     <button id="go" class="btn-go" disabled>Largar el sorteo</button>
     <p id="estado" class="estado" aria-live="polite"></p>
-    <p class="nota" id="nota">El número que decide el sorteo lo publica <b>drand</b>, un servicio público de azar, en el segundo anunciado. Antes de ese momento no lo conoce nadie, tampoco el organizador. Con la misma lista y la misma ronda el resultado es siempre el mismo: no existe "sortear de nuevo".</p>
+    <p class="nota" id="nota">El número que decide el sorteo lo publica <b>drand</b>, un servicio público de azar, segundos después de tocar el botón. Antes de ese momento no lo conoce nadie, tampoco el organizador. Cada toque usa una ronda nueva, que queda en el código y en el link de verificación: con la misma lista y la misma ronda el resultado es siempre el mismo.</p>
   </section>
 
   <div id="zonaResultado" class="hidden">
@@ -89,7 +89,7 @@
     <h2>Cómo se elige</h2>
     <ol class="pasos">
       <li><b>La lista se publica antes.</b> Cada comentario es un boleto, con su huella SHA-256 publicada antes del sorteo.</li>
-      <li><b>La ronda se fija antes.</b> El número al azar sale de drand en el segundo exacto del sorteo. Hasta ese momento no existe.</li>
+      <li><b>La ronda la fija el toque.</b> El número al azar es el de la ronda de drand que sale segundos después de tocar el botón. Hasta ese momento no existe.</li>
       <li><b>Un cálculo público.</b> Cada boleto recibe un puntaje SHA-256(semilla:boleto). Se ordenan de menor a mayor y cada persona sale una sola vez, en su mejor boleto. Los 5 primeros ganan y los que siguen son suplentes.</li>
       <li><b>Cualquiera lo repite.</b> La página de verificación rehace todo en tu navegador y tiene que dar el mismo código.</li>
     </ol>
@@ -107,7 +107,7 @@ const Core = window.SorteoCore, UI = window.SorteoUI, $ = UI.$;
 const QUIETO = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Modo ensayo (?prueba): cada toque sortea de nuevo con un número al azar del navegador, para practicar
 // el vivo. Nunca es el resultado real: lo dice arriba, en cada resultado, en el texto copiado y en el acta.
-// El sorteo oficial es esta misma página SIN ?prueba, y ahí el resultado es uno solo.
+// El sorteo oficial es esta misma página SIN ?prueba: cada toque es un sorteo real con la próxima ronda de drand.
 const PRUEBA = new URLSearchParams(location.search).has("prueba");
 let st = null, resultado = null, posiciones = null, corriendo = false, buscar = () => {};
 
@@ -135,7 +135,7 @@ async function init() {
   UI.cargarEvidencia(st).then(() => buscar());
   if (PRUEBA) {
     document.body.classList.add("modo-prueba");
-    UI.banner("bannerManual", "<b>MODO ENSAYO.</b> Cada toque sortea de nuevo con un número inventado: estos ganadores <b>no valen</b> y no se publican. El sorteo real es esta página sin <code>?prueba</code> en la dirección, y ahí se toca una sola vez.", true);
+    UI.banner("bannerManual", "<b>MODO ENSAYO.</b> Cada toque sortea de nuevo con un número inventado: estos ganadores <b>no valen</b> y no se publican. El sorteo real es esta página sin <code>?prueba</code> en la dirección.", true);
     $("go").textContent = "Ensayar el sorteo";
   }
   tick(); setInterval(tick, 250);
@@ -175,6 +175,7 @@ async function largar() {
 // botón y su número, que fija la hora, queda en el código del sorteo: vale el toque hecho en el vivo.
 // La "próxima" se toma de drand (última publicada + 1), NO del reloj del dispositivo: con el reloj
 // adelantado pedía una ronda que todavía no existía y se quedaba reintentando; atrasado, usaría una ya pública.
+// Sin piso en la ronda de sorteo.json: se puede tocar desde que abre la página, las veces que haga falta.
 async function ultimaRondaDrand() {
   for (const e of Core.ESPEJOS) {
     try {
@@ -190,7 +191,7 @@ async function fijarRondaDelToque() {
   if (!st.vivo || PRUEBA || st.semillaManual) return;
   const ultima = await ultimaRondaDrand();
   if (ultima == null) throw Object.assign(new Error("sin drand"), { amigable: "No hay conexión con drand. Revisá la red y tocá de nuevo." });
-  const r = Math.max(st.rondaBase + 1, ultima + 1);
+  const r = ultima + 1;
   st.ronda = r; st.fechaRonda = Core.fechaDeRonda(r, st.cadena);
 }
 async function calcular() {
@@ -295,7 +296,7 @@ async function mostrar(res) {
   $("linkVerif").href = $("verif2").href = "verificar.html?" + (st.vivo && !PRUEBA ? "ronda=" + st.ronda + "&" : "") + "codigo=" + res.codigo;
   $("textoResultado").textContent = textoResultado(res);
   $("cardResultado").classList.remove("hidden");
-  $("nota").textContent = PRUEBA ? "Ensayo: este resultado no vale. Tocá de nuevo para practicar otra vez." : "Resultado final. Cualquiera puede rehacerlo en la página de verificación y obtiene el mismo código.";
+  $("nota").textContent = PRUEBA ? "Ensayo: este resultado no vale. Tocá de nuevo para practicar otra vez." : "Resultado de la ronda #" + st.ronda + ". Cualquiera puede rehacerlo en la página de verificación y obtiene el mismo código.";
   buscar();
   confeti(res.codigo);
   // Si la evidencia llegó tarde, completa los links.

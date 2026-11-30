@@ -89,9 +89,9 @@
     <div class="cuerpo">
       <ol>
         <li id="comoLista"><b>La lista.</b> Se bajan todos los comentarios del reel con la API oficial de Instagram hasta la fecha de corte. Cada usuario entra <b>una sola vez</b>, haya comentado 1 o 500 veces. La lista se publica antes del sorteo con su huella (SHA-256) y esa huella se anuncia en Instagram.</li>
-        <li><b>El número al azar no lo elige nadie.</b> Sale de una ronda de drand anunciada de antemano; ese número no existe hasta el segundo exacto en que se publica y no se puede cambiar.</li>
+        <li><b>El número al azar no lo elige nadie.</b> Sale de la ronda de drand publicada segundos después del toque, que viaja en el link de verificación (<code>?ronda=…</code>); ese número no existe hasta el segundo en que se publica y no se puede cambiar.</li>
         <li id="comoOrden"><b>El orden.</b> Con ese número como semilla, a cada participante se le calcula un puntaje (SHA-256 de <code>semilla:usuario</code>) y se ordenan de menor a mayor. Los primeros son los ganadores; los que siguen, los suplentes.</li>
-        <li><b>Sin repetir.</b> Misma lista + misma ronda = siempre el mismo resultado y el mismo código. No hay forma de "tirar de nuevo" hasta que salga alguien.</li>
+        <li><b>Mismo resultado.</b> Misma lista + misma ronda = siempre el mismo resultado y el mismo código.</li>
         <li><b>Reemplazos.</b> Si un ganador no cumple los requisitos publicados, pasa al siguiente suplente <b>en orden</b> y se publica el motivo. El organizador no elige a quién.</li>
       </ol>
     </div>
