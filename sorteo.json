@@ -22,8 +22,8 @@
   "reemplazos": "Se sortea en vivo: vale el resultado del toque hecho en el vivo, cuya ronda de drand tiene la hora del vivo. Nadie gana dos veces. Si un ganador no cumple los requisitos, pasa al siguiente suplente en orden y se publica el motivo.",
   "anuncio": "",
   "archivo": {
-    "participantes": "",
-    "sorteo": ""
+    "participantes": "https://web.archive.org/web/20261130205027/https://xdapx.github.io/sorteo-ig-comentarios/participantes.json",
+    "sorteo": "https://web.archive.org/web/20261130205035/https://xdapx.github.io/sorteo-ig-comentarios/sorteo.json"
   },
   "pendiente": {
     "premio": "LISTO: 5 plazas en Kartings GridX",
