@@ -100,7 +100,7 @@
 <canvas id="confeti" aria-hidden="true"></canvas>
 
 <script src="sorteo-core.js?v=4"></script>
-<script src="sorteo-ui.js?v=7"></script>
+<script src="sorteo-ui.js?v=8"></script>
 <script>
 "use strict";
 const Core = window.SorteoCore, UI = window.SorteoUI, $ = UI.$;
@@ -122,6 +122,7 @@ async function init() {
   $("pasoGanan").textContent = nGan === 1 ? "El primero gana" : "Los " + UI.fmtN(nGan) + " primeros ganan";
   $("chips").innerHTML = [
     [UI.fmtN(st.cfg.comentariosPublicacion || st.padron.comentarios), "comentarios"],
+    [UI.fmtN(st.personas.length), "personas únicas"],
     [UI.fmtN(nGan), nGan === 1 ? "ganador" : "ganadores"],
     [UI.fmtN(nSup), nSup === 1 ? "suplente" : "suplentes"]
   ].map(([n, t]) => '<span class="chip"><b>' + n + "</b>" + t + "</span>").join("");

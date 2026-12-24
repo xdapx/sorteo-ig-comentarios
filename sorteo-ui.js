@@ -162,7 +162,7 @@
         fmtN(r.enElMinimo), "destaca"
       ]);
     }
-    if (!sinTotales) datos.push(["personas en el sorteo", fmtN(r.participantes), "destaca"]);
+    datos.push([sinTotales ? "personas únicas" : "personas en el sorteo", fmtN(r.participantes), "destaca"]);
     // Los likes solo se muestran cuando deciden algo (criterio "menos likes"); en un sorteo al azar distraen.
     if (crit.menosLikes && r.masLikes) {
       const url = Core.urlComentario(st.cfg.reel, r.masLikes.id);
