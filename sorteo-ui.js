@@ -144,7 +144,7 @@
   }
 
   // Tablero de números: lo que hace que el sorteo se lea transparente antes de que alguien pregunte.
-  function renderTablero(st) {
+  function renderTablero(st, { sinTotales = false } = {}) {
     const el = $("tablero"); if (!el) return;
     const r = (st.padron || {}).resumen;
     if (!r) { el.classList.add("hidden"); return; }
@@ -152,9 +152,9 @@
     const nL = Number(r.minLikes) || 0;
     const plural = n => n === 1 ? "" : "s";
     const datos = [];
-    datos.push(["comentarios leídos", fmtN(r.comentarios), ""]);
+    if (!sinTotales) datos.push(["comentarios leídos", fmtN(r.comentarios), ""]);
     datos.push(["personas que comentaron", fmtN(r.personasQueComentaron), ""]);
-    if (crit.porComentario) datos.push(["comentarios que participan (una chance cada uno)", fmtN(st.usuarios.length), ""]);
+    if (crit.porComentario && !sinTotales) datos.push(["comentarios que participan (una chance cada uno)", fmtN(st.usuarios.length), ""]);
     if (crit.menosLikes) {
       datos.push([
         "comentarios con " + nL + " like" + plural(nL) + (nL === 0 ? "" : ", el mínimo"),

@@ -18,7 +18,7 @@
     "excluidos": [
       "damiancivale"
     ],
-    "descripcion": "Cada comentario es una chance (19.549 comentarios de 15.272 personas), pero cada persona puede salir una sola vez: si ya salió, sus otros comentarios no cuentan para los puestos siguientes."
+    "descripcion": "Cada comentario es una chance, pero cada persona puede salir una sola vez: si ya salió, sus otros comentarios no cuentan para los puestos siguientes."
   },
   "hashDefinicion": "SHA-256 del texto formado por cada usuario seguido de un salto de línea, en este orden.",
   "sha256": "6e0544d1d50c1add710d799674d82867ae18cf7dcdefc73e9976a83d80fcfa20",

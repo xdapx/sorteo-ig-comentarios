@@ -100,7 +100,7 @@
 <canvas id="confeti" aria-hidden="true"></canvas>
 
 <script src="sorteo-core.js?v=4"></script>
-<script src="sorteo-ui.js?v=5"></script>
+<script src="sorteo-ui.js?v=6"></script>
 <script>
 "use strict";
 const Core = window.SorteoCore, UI = window.SorteoUI, $ = UI.$;
@@ -114,7 +114,7 @@ let st = null, resultado = null, posiciones = null, corriendo = false, buscar = 
 async function init() {
   st = await UI.cargar();
   UI.renderCabecera(st);
-  UI.renderPadron(st); UI.renderTablero(st);
+  UI.renderPadron(st); UI.renderTablero(st, { sinTotales: true });
   document.title = (st.cfg.titulo || "Sorteo") + " · " + (st.cfg.organizador || "Vesl Sorteos");
   if (st.cfg.fondo) { $("posterImg").src = st.cfg.fondo; $("posterImg").hidden = false; }
   const nGan = Number(st.cfg.ganadores) || 0, nSup = Number(st.cfg.suplentes) || 0;
@@ -122,7 +122,6 @@ async function init() {
   $("pasoGanan").textContent = nGan === 1 ? "El primero gana" : "Los " + UI.fmtN(nGan) + " primeros ganan";
   $("chips").innerHTML = [
     [UI.fmtN(st.personas.length), "personas"],
-    ...(st.padron.criterio && st.padron.criterio.porComentario ? [[UI.fmtN(st.usuarios.length), "comentarios"]] : []),
     [UI.fmtN(nGan), nGan === 1 ? "ganador" : "ganadores"],
     [UI.fmtN(nSup), nSup === 1 ? "suplente" : "suplentes"]
   ].map(([n, t]) => '<span class="chip"><b>' + n + "</b>" + t + "</span>").join("");
@@ -200,7 +199,7 @@ async function fijarRondaDelToque() {
 async function calcular() {
   await fijarRondaDelToque();
   const info = PRUEBA ? semillaEnsayo() : await UI.obtenerSemilla(st, msg => { $("estado").textContent = msg; });
-  $("estado").textContent = "Ordenando " + UI.fmtN(st.usuarios.length) + " boletos…";
+  $("estado").textContent = "Ordenando la lista…";
   const res = await Core.sortear(st.usuarios, info.randomness, st.cfg.ganadores, st.cfg.suplentes);
   // En vivo la hora es la de la ronda de drand (la real), no la del reloj del dispositivo.
   res.info = info; res.cuando = st.vivo && !PRUEBA && !st.semillaManual ? st.fechaRonda : new Date();
@@ -315,7 +314,7 @@ function textoResultado(res) {
     "\n\nSUPLENTES (en orden):\n" + res.suplentes.map(linea).join("\n") +
     (st.cfg.reemplazos ? "\n\n" + st.cfg.reemplazos : "") +
     "\n\nCÓDIGO DEL SORTEO: " + res.codigo +
-    "\nParticipantes: " + st.personas.length + " personas" + (st.padron.criterio && st.padron.criterio.porComentario ? ", " + st.usuarios.length + " comentarios (una chance cada uno, nadie gana dos veces)" : "") + (PRUEBA ? "\nRonda drand: ninguna (ensayo)" : "\nRonda drand " + st.cadena.id + " #" + st.ronda + ": " + Core.urlRonda(st.ronda, st.cadena)) +
+    "\nParticipantes: " + st.personas.length + " personas" + (st.padron.criterio && st.padron.criterio.porComentario ? " (una chance por comentario, nadie gana dos veces)" : "") + (PRUEBA ? "\nRonda drand: ninguna (ensayo)" : "\nRonda drand " + st.cadena.id + " #" + st.ronda + ": " + Core.urlRonda(st.ronda, st.cadena)) +
     "\nSemilla: " + res.semilla + "\nHuella de la lista (SHA-256): " + st.hashCalc + "\nVerificalo: " + base + "verificar.html?" + (st.vivo && !PRUEBA ? "ronda=" + st.ronda + "&" : "") + "codigo=" + res.codigo;
 }
 
