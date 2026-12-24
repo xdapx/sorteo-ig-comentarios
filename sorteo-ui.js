@@ -153,7 +153,7 @@
     const plural = n => n === 1 ? "" : "s";
     const datos = [];
     if (!sinTotales) datos.push(["comentarios leídos", fmtN(r.comentarios), ""]);
-    if (sinTotales) datos.push(["comentarios en la publicación", fmtN(st.cfg.comentariosPublicacion || r.comentarios), "destaca"]);
+    if (sinTotales) datos.push(["comentarios en la publicación", st.cfg.comentariosEnLaApp || fmtN(st.cfg.comentariosPublicacion || r.comentarios), "destaca"]);
     else datos.push(["personas que comentaron", fmtN(r.personasQueComentaron), ""]);
     if (crit.porComentario && !sinTotales) datos.push(["comentarios que participan (una chance cada uno)", fmtN(st.usuarios.length), ""]);
     if (crit.menosLikes) {
