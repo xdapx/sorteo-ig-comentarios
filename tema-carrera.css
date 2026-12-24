@@ -1,14 +1,14 @@
 /* Tema "carrera": va DESPUÉS de sorteo.css y lo pisa. Vidrio oscuro sobre la portada del reel,
    tipografía condensada para títulos y números. Sirve para sortear.html y verificar.html.
-   Paleta sacada de la miniatura del reel Df2pJA5T_RQ (GRIDX): negro de la pista de noche, crema
-   de las letras, rojo-naranja de la X como acento (sorteo.json → tema; los tintes derivan de
-   --accent con color-mix, así que cambiar el tema alcanza) y el teal del volante para "verificado". */
+   Paleta sacada de la miniatura del reel Dfp5y4YTfGL (Fiat 600): azul pizarra de la pared, crema
+   de la carrocería, amarillo de las letras como acento (sorteo.json → tema; los tintes derivan de
+   --accent con color-mix, así que cambiar el tema alcanza) y el verde de la planta para "verificado". */
 :root{
-  --bg:#07090a; --card:rgba(16,19,20,.76); --border:rgba(243,239,226,.10); --txt:#f3efe2;
-  --muted:#aaa28d; --accent:#e8582f; --accent2:#d9462a; --ok:#4fc2b2; --warn:#e6d6a0; --err:#ff6b5e;
-  --ink:#120806;
+  --bg:#090b11; --card:rgba(20,23,32,.78); --border:rgba(241,238,220,.11); --txt:#f1eedc;
+  --muted:#a9aab0; --accent:#fdc400; --accent2:#f0a000; --ok:#86cf78; --warn:#ff9d5c; --err:#ff6b5e;
+  --ink:#141005;
   --gold:var(--accent); --gold-bg:color-mix(in srgb,var(--accent) 8%,transparent); --gold-bd:color-mix(in srgb,var(--accent) 45%,transparent);
-  --silver:#ddd8ca; --silver-bg:rgba(243,239,226,.035); --silver-bd:rgba(243,239,226,.12);
+  --silver:#ddd8ca; --silver-bg:rgba(241,238,220,.035); --silver-bd:rgba(241,238,220,.12);
   --hueco:rgba(0,0,0,.34);
   --sombra:0 1px 0 rgba(255,255,255,.04) inset,0 24px 50px -30px rgba(0,0,0,.95);
   --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
@@ -20,14 +20,14 @@ body::before{content:"";position:fixed;inset:-40px;z-index:-2;
   filter:blur(26px) saturate(1.15) brightness(.6);transform:scale(1.06)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(900px 420px at 50% -8%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%),
-             linear-gradient(180deg,rgba(7,9,10,.35) 0%,rgba(7,9,10,.82) 42%,rgba(7,9,10,.97) 100%)}
+             linear-gradient(180deg,rgba(9,11,17,.35) 0%,rgba(9,11,17,.82) 42%,rgba(9,11,17,.97) 100%)}
 .wrap{max-width:880px}
 .card{background:var(--card);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border-radius:20px;padding:20px}
 .link{color:var(--accent)}
 code{background:var(--hueco)}
 
 /* ---- Barra de marca ---- */
-.marca{background:rgba(9,11,12,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:14px}
+.marca{background:rgba(12,14,21,.66);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:14px}
 .marca .logo .pin{background:linear-gradient(140deg,var(--accent),var(--accent2));color:var(--ink)}
 .marca .sello{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 38%,transparent);background:color-mix(in srgb,var(--ok) 9%,transparent)}
 
@@ -110,6 +110,8 @@ h2 .n{background:linear-gradient(140deg,var(--accent),var(--accent2));color:var(
 .grilla .slot:nth-child(even){transform:translateY(34px)}
 .grilla .slot:last-child:nth-child(odd){grid-column:1/-1;max-width:calc(50% - 7px)}
 .grilla{padding-bottom:34px}
+.grilla .slot:only-child:last-child:nth-child(odd){max-width:none}
+.grilla:has(.slot:only-child){padding-bottom:0}
 @media (max-width:560px){.grilla{grid-template-columns:1fr;padding-bottom:0}.grilla .slot:nth-child(even){transform:none}.grilla .slot:last-child:nth-child(odd){max-width:none}}
 .slot{position:relative;display:flex;align-items:center;gap:13px;padding:14px 16px;border-radius:16px;min-height:74px;overflow:hidden;
   background:var(--card);border:1px solid var(--border);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
@@ -121,8 +123,10 @@ h2 .n{background:linear-gradient(140deg,var(--accent),var(--accent2));color:var(
 .rodillo{height:30px;overflow:hidden;-webkit-mask:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
 .rodillo ul{list-style:none;margin:0;padding:0;will-change:transform}
 .rodillo li{height:30px;line-height:30px;font-weight:800;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cfc9b9}
+/* Usuarios largos (Instagram permite 30): más chicos para que el nombre entre completo en el celu. */
+.rodillo li.largo{font-size:clamp(11px,3.35vw,18px)}
 .slot .det{font-size:12.5px;color:var(--muted);margin-top:3px;min-height:18px}
-.slot.won{border-color:var(--gold-bd);background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 16%,transparent),color-mix(in srgb,var(--accent2) 7%,transparent) 60%,rgba(16,19,20,.72));
+.slot.won{border-color:var(--gold-bd);background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 16%,transparent),color-mix(in srgb,var(--accent2) 7%,transparent) 60%,rgba(20,23,32,.74));
   box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 28%,transparent),0 18px 40px -22px color-mix(in srgb,var(--accent2) 70%,transparent)}
 .slot.won .pos{background:linear-gradient(160deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .slot.won .rodillo{-webkit-mask:none;mask:none}
@@ -184,7 +188,7 @@ details.card summary{font-family:var(--display);font-size:19px;text-transform:up
 
 /* ---- Sello "sorteado en vivo" con la hora del toque ---- */
 .envivo{display:flex;align-items:center;justify-content:center;gap:9px;margin:28px auto 0;width:max-content;max-width:100%;
-  padding:9px 18px;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid rgba(243,239,226,.12);
+  padding:9px 18px;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid rgba(241,238,220,.12);
   font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:.6px;text-transform:uppercase;font-variant-numeric:tabular-nums}
 .envivo .punto{width:10px;height:10px;border-radius:50%;background:#e8352a;box-shadow:0 0 0 0 rgba(232,53,42,.7);animation:latido 1.4s infinite}
 @keyframes latido{70%{box-shadow:0 0 0 9px rgba(232,53,42,0)}100%{box-shadow:0 0 0 0 rgba(232,53,42,0)}}

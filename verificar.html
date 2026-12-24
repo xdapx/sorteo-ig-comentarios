@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="fuentes/fuentes.css">
 <link rel="stylesheet" href="sorteo.css?v=4">
-<link rel="stylesheet" href="tema-carrera.css?v=5">
+<link rel="stylesheet" href="tema-carrera.css?v=6">
 </head>
 <body>
 <div class="wrap">
@@ -50,13 +50,13 @@
 
   <section class="card" id="cardSemilla">
     <h2><span class="n">2</span> El número al azar</h2>
-    <p class="explica" style="text-align:left;margin:0 0 10px">Lo publica <a class="link" href="https://drand.love" target="_blank" rel="noopener">drand</a> (Cloudflare, EPFL, Kudelski y otros) cada 3 segundos, firmado. El sorteo usa el de un momento anunciado de antemano: <b id="fechaRondaTxt">…</b>. Ese número no existe antes de ese segundo; nadie lo conoce ni lo puede cambiar.</p>
-    <div class="cuando">
+    <p class="explica" style="text-align:left;margin:0 0 10px">Lo publica <a class="link" href="https://drand.love" target="_blank" rel="noopener">drand</a> (Cloudflare, EPFL, Kudelski y otros) cada 3 segundos, firmado. <span id="cualRonda">El sorteo usa el de este momento: <b id="fechaRondaTxt">…</b>.</span> Ese número no existe antes de ese segundo; nadie lo conoce ni lo puede cambiar.</p>
+    <div class="cuando" id="cuandoBox">
       <div class="lbl">Ronda <b id="ronda">#…</b> de drand, publicada el</div>
       <div class="fecha" id="fechaRonda">…</div>
       <div class="countdown" id="countdown"></div>
     </div>
-    <p class="muted" style="margin-top:8px">Está en <a id="vDrand1" class="link" target="_blank" rel="noopener">api.drand.sh</a> y en <a id="vDrand2" class="link" target="_blank" rel="noopener">drand.cloudflare.com</a>; el campo <code>randomness</code> es la semilla. Datos de la cadena: <a id="vInfo" class="link" target="_blank" rel="noopener">info</a>.</p>
+    <p class="muted" id="dondeRonda" style="margin-top:8px">Está en <a id="vDrand1" class="link" target="_blank" rel="noopener">api.drand.sh</a> y en <a id="vDrand2" class="link" target="_blank" rel="noopener">drand.cloudflare.com</a>; el campo <code>randomness</code> es la semilla. Datos de la cadena: <a id="vInfo" class="link" target="_blank" rel="noopener">info</a>.</p>
     <div id="semillaBox" class="hidden">
       <div class="row-k" style="margin-top:8px"><span>Semilla (randomness)</span><code id="sSemilla"></code></div>
       <div class="row-k"><span>Confirmación</span><span id="sFuentes"></span></div>
@@ -68,7 +68,7 @@
   <section class="card hidden" id="cardResultado">
     <h2><span class="n">3</span> El resultado, rehecho en tu navegador</h2>
     <p class="muted">Con la lista y la semilla de arriba, tu navegador acaba de calcular el orden de todos los participantes. Esto es lo que da:</p>
-    <div class="section-lbl" style="margin-top:14px">Ganadores</div>
+    <div class="section-lbl" id="ganLbl" style="margin-top:14px">Ganadores</div>
     <ol class="lista gold" id="listaGan"></ol>
     <div class="section-lbl">Suplentes (en orden)</div>
     <ol class="lista silver" id="listaSup"></ol>
@@ -107,8 +107,8 @@
       <p><code>ronda = floor((t − 1692803367) / 3) + 1</code>, con <code>t</code> la fecha del sorteo en segundos (epoch). Los valores 1692803367 (genesis) y 3 (período) están en el <a id="vInfo2" class="link" target="_blank" rel="noopener">info de la cadena quicknet</a>.</p>
       <h4>3. El sorteo completo</h4>
       <p>Cloná el <a id="vRepo" target="_blank" rel="noopener">repositorio</a> y corré cualquiera de los dos (son independientes entre sí; los dos imprimen ganadores, suplentes y el código del sorteo, y cortan con error si algo no cierra):</p>
-      <pre>node verificar.js
-python verificar.py</pre>
+      <pre>node verificar.js --ronda &lt;número&gt;
+python verificar.py --ronda &lt;número&gt;</pre>
       <p>Definiciones exactas: <b>semilla</b> = <code>randomness</code> de la ronda (64 hex en minúscula), usada como texto. <b>puntaje</b> = SHA-256 (hex) de los bytes UTF-8 de <code>semilla + ":" + usuario</code>. Orden ascendente por puntaje (como texto hex); desempate por usuario. <b>código</b> = SHA-256 de <code>huella|cadena|ronda|semilla|ganador1,ganador2,…|suplente1,…</code>. También podés pegar una semilla a mano en la dirección de esta página: <code id="vUrlSemilla">?semilla=…</code></p>
       <h4>4. Qué se verifica y qué no</h4>
       <p>Esta página exige que varios espejos de drand devuelvan la misma semilla y que <code>randomness = SHA-256(firma)</code>; <b>no verifica la firma BLS</b> de la ronda contra la clave pública de la cadena (eso lo hace un cliente de drand). Que la lista existiera antes de la ronda lo prueban las fechas de GitHub Pages e Internet Archive y el anuncio en Instagram, no el historial de git (esas fechas las escribe quien commitea).</p>
@@ -121,7 +121,7 @@ python verificar.py</pre>
 </div>
 
 <script src="sorteo-core.js?v=4"></script>
-<script src="sorteo-ui.js?v=4"></script>
+<script src="sorteo-ui.js?v=5"></script>
 <script>
 "use strict";
 const Core = window.SorteoCore, UI = window.SorteoUI, $ = UI.$;
@@ -143,6 +143,11 @@ async function init() {
   $("vInfo").href = $("vInfo2").href = "https://api.drand.sh/" + st.cadena.hash + "/info";
   $("vHashEsperado").textContent = st.hashCfg || "—";
   $("vUrlSemilla").textContent = location.origin + location.pathname + "?semilla=<randomness>";
+  if (Number(st.cfg.ganadores) === 1) $("ganLbl").textContent = "Ganador";
+  // En vivo la ronda la fija el toque. Sin ?ronda= no se muestra ninguna: la de sorteo.json es solo la mínima
+  // técnica y se leería como la hora del sorteo.
+  if (st.vivo) $("cualRonda").innerHTML = "El sorteo se hace en vivo: cada toque del botón usa la próxima ronda de drand" + (st.rondaPendiente ? "." : ", en este caso la del <b>" + UI.esc(f) + "</b>.");
+  if (st.rondaPendiente) { $("cuandoBox").classList.add("hidden"); $("dondeRonda").classList.add("hidden"); }
   if (repo) { $("vRepo").href = repo; $("vCore").href = repo + "/blob/main/sorteo-core.js"; }
   if (st.codigoParam) $("codigoPub").value = st.codigoParam;
   $("codigoPub").addEventListener("input", compararCodigo);

@@ -120,7 +120,7 @@
       if ($("comoLista")) $("comoLista").innerHTML = "<b>La lista.</b> Se bajan <b>todos</b> los comentarios del reel con la API oficial de Instagram hasta el cierre. <b>Cada comentario es un boleto</b>: <code>usuario#1</code> es el primer comentario de esa persona, <code>usuario#2</code> el segundo, y así (el id de cada uno está en <a class='link' href='" + esc(cfg.evidencia || "evidencia.json") + "' target='_blank' rel='noopener'>evidencia.json</a>). Quien comentó más tiene más chances, pero <b>nadie puede ganar dos veces</b>. La lista se publica antes del sorteo con su huella (SHA-256).";
       if ($("comoOrden")) $("comoOrden").innerHTML = "<b>El orden.</b> Con ese número como semilla, a cada boleto se le calcula un puntaje (SHA-256 de <code>semilla:boleto</code>) y se ordenan de menor a mayor. Se recorre ese orden y cada persona aparece una sola vez, en su mejor boleto: si ya salió, sus otros boletos se saltean. Los primeros son los ganadores; los que siguen, los suplentes.";
     }
-    if ($("cantidades")) $("cantidades").textContent = fmtN(cfg.ganadores || 0) + " ganadores + " + fmtN(cfg.suplentes || 0) + " suplentes";
+    if ($("cantidades")) $("cantidades").textContent = fmtN(cfg.ganadores || 0) + (Number(cfg.ganadores) === 1 ? " ganador + " : " ganadores + ") + fmtN(cfg.suplentes || 0) + (Number(cfg.suplentes) === 1 ? " suplente" : " suplentes");
     const req = $("requisitos");
     if (req) {
       const lista = Array.isArray(cfg.requisitos) ? cfg.requisitos.filter(Boolean) : [];
@@ -138,7 +138,7 @@
         ' · Huella <b class="hcorto">' + esc(hashCorto(st.hashCalc)) + '</b> <button type="button" class="mini" id="verHash">ver completa</button>' +
         '<code id="hashFull" class="hidden">' + esc(st.hashCalc) + "</code>" +
         '<div class="muted" style="margin-top:6px">Tiene que ser la misma huella que se publicó en Instagram antes del sorteo' + (anuncio ? ' (<a class="link" href="' + esc(anuncio) + '" target="_blank" rel="noopener">ver anuncio</a>)' : "") + ". El historial de git no sirve como prueba de fecha; las fechas de abajo sí.</div>" +
-        (st.generado ? '<div class="muted">Lista generada el ' + fmtFecha(st.generado, true) + " hs" + (st.generado < st.fechaRonda ? ", " + cuanto(st.fechaRonda - st.generado) + " antes de la ronda" : ' <span class="err">— después de la ronda</span>') + "</div>" : "");
+        (st.generado ? '<div class="muted">Lista generada el ' + fmtFecha(st.generado, true) + " hs" + (st.rondaPendiente ? "" : st.generado < st.fechaRonda ? ", " + cuanto(st.fechaRonda - st.generado) + " antes de la ronda" : ' <span class="err">— después de la ronda</span>') + "</div>" : "");
       $("verHash").onclick = () => { $("hashFull").classList.toggle("hidden"); $("verHash").textContent = $("hashFull").classList.contains("hidden") ? "ver completa" : "ocultar"; };
     }
   }
@@ -197,7 +197,8 @@
   async function renderAnclas(st) {
     const el = $("anclas"); if (!el) return;
     const cfg = st.cfg, filas = [];
-    const veredicto = (fecha) => fecha < st.fechaRonda
+    // En vivo y sin ?ronda= todavía no hay ronda contra la cual comparar (la de sorteo.json es solo la mínima).
+    const veredicto = (fecha) => st.rondaPendiente ? '<span class="ok">✓ con fecha registrada</span>' : fecha < st.fechaRonda
       ? '<span class="ok">✓ ' + cuanto(st.fechaRonda - fecha) + " antes de la ronda</span>"
       : '<span class="err">✗ DESPUÉS de la ronda</span>';
     el.innerHTML = '<div class="muted">Consultando GitHub…</div>';

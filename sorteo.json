@@ -1,46 +1,46 @@
 {
-  "titulo": "Sorteo 5 plazas en Kartings GridX",
-  "premio": "5 plazas en Kartings GridX",
+  "titulo": "Sorteo del Fiat 600",
+  "premio": "Un Fiat 600 escala 1:8, con luces, sonido y apertura de puertas, baúl, capot e interior",
   "organizador": "@damiancivale",
-  "reel": "https://www.instagram.com/reel/Df2pJA5T_RQ/",
-  "mediaId": "17908841484599317",
-  "ganadores": 5,
+  "reel": "https://www.instagram.com/reel/Dfp5y4YTfGL/",
+  "mediaId": "18132589823489159",
+  "ganadores": 1,
   "suplentes": 5,
   "cadena": "quicknet",
-  "fondo": "fondo-Df2pJA5T_RQ.jpg",
+  "fondo": "fondo-Dfp5y4YTfGL.jpg",
   "tema": {
-    "acento": "#e8582f",
-    "acento2": "#d9462a"
+    "acento": "#fdc400",
+    "acento2": "#f0a000"
   },
   "repo": "https://github.com/xdapx/sorteo-ig-comentarios",
   "pages": "https://xdapx.github.io/sorteo-ig-comentarios/",
   "requisitos": [
-    "comentar en el reel hasta el 30/11/2026 a las 16:45 inclusive (hora argentina); cuentan también las respuestas dentro de un hilo",
     "seguir a @damiancivale",
-    "seguir a @gridxkart"
+    "dejar al menos un comentario en el reel",
+    "el premio se retira personalmente en Villa Devoto, Ciudad Autónoma de Buenos Aires, sin envíos, dentro de los 15 días"
   ],
-  "reemplazos": "Se sortea en vivo: vale el resultado del toque hecho en el vivo, cuya ronda de drand tiene la hora del vivo. Nadie gana dos veces. Si un ganador no cumple los requisitos, pasa al siguiente suplente en orden y se publica el motivo.",
+  "reemplazos": "Se sortea en vivo: vale el resultado del toque hecho en el vivo, cuya ronda de drand tiene la hora del vivo. Si el ganador no cumple los requisitos, pasa al siguiente suplente en orden y se publica el motivo.",
   "anuncio": "",
   "archivo": {
-    "participantes": "https://web.archive.org/web/20261130205027/https://xdapx.github.io/sorteo-ig-comentarios/participantes.json",
-    "sorteo": "https://web.archive.org/web/20261130205035/https://xdapx.github.io/sorteo-ig-comentarios/sorteo.json"
+    "participantes": "",
+    "sorteo": ""
   },
   "pendiente": {
-    "premio": "LISTO: 5 plazas en Kartings GridX",
-    "corte": "LISTO: 2026-11-30T16:45:59-03:00 (incluye todo el minuto 16:45)",
-    "vivo": "LISTO: en vivo, cada toque usa la próxima ronda de drand. fechaSorteo es la ronda MÍNIMA (2026-11-30 17:51 hora argentina, después de publicar y anclar la lista); antes decía 19:00"
+    "premio": "LISTO: Fiat 600 escala 1:8 (texto del reel). El premio extra por compartir (mini Fiat 600 escala 1:64) no lo define esta lista",
+    "corte": "Lista bajada el 24/12/2026 15:48 hora argentina. El reel anuncia el sorteo para el 25 de diciembre y no dice hora de cierre: confirmar si se vuelve a bajar antes de sortear",
+    "vivo": "LISTO: en vivo, cada toque usa la próxima ronda de drand. fechaSorteo es solo la ronda MÍNIMA técnica (posterior a la lista), no la hora del sorteo"
   },
   "participantes": "participantes.json",
-  "participantesSha256": "792caa78c49c38bd0ba731b18c328739056c3a62c547f3bc2102a7e2bfa100ab",
+  "participantesSha256": "6e0544d1d50c1add710d799674d82867ae18cf7dcdefc73e9976a83d80fcfa20",
   "evidencia": "evidencia.json",
-  "evidenciaSha256": "8794c82e8a1a3b7e7070d803cfc107f15dc0e94c095c46b8c074c70ebbfaf5b1",
-  "csvSha256": "81f267ef2152cb1d3656a0fee9b49a3608ed3529c968e6c4661537a6ec8fccfc",
+  "evidenciaSha256": "5d9c66fbaf402ce68e78a16603d5f4ae47079872a1dc8daa474bca68a3d80ec9",
+  "csvSha256": "de01ebe3c4cd6fc7cd50318986e180ecb65e0e060c3458aeebeb9e2a02a1bffd",
   "criterio": "por-comentario",
   "minLikes": null,
   "likes": "",
   "likesSha256": "",
-  "fechaSorteo": "2026-11-30T17:51:00-03:00",
-  "ronda": 34422832,
+  "fechaSorteo": "2026-12-24T15:49:00-03:00",
+  "ronda": 35111592,
   "prueba": false,
   "modo": "vivo"
 }

@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="fuentes/fuentes.css">
 <link rel="stylesheet" href="sorteo.css?v=4">
-<link rel="stylesheet" href="tema-carrera.css?v=5">
+<link rel="stylesheet" href="tema-carrera.css?v=6">
 </head>
 <body>
 <div class="wrap">
@@ -47,7 +47,7 @@
 
   <div id="zonaResultado" class="hidden">
     <div class="envivo" id="envivo"></div>
-    <div class="section-lbl" style="margin-top:18px">Ganadores</div>
+    <div class="section-lbl" id="ganLbl" style="margin-top:18px">Ganadores</div>
     <div id="ganGrid" class="grilla"></div>
     <div id="supLbl" class="section-lbl hidden" style="margin-top:22px">Suplentes, en orden</div>
     <div id="supGrid" class="boxes"></div>
@@ -57,7 +57,7 @@
     <div class="codigo">
       <div class="lbl">Código del sorteo</div>
       <code class="val" id="codigo"></code>
-      <div class="sub">Se publica junto con los ganadores. Cualquiera que rehaga el sorteo en <a class="link" id="linkVerif" href="verificar.html">la página de verificación</a> obtiene exactamente este código.</div>
+      <div class="sub">Se publica junto con el resultado. Cualquiera que rehaga el sorteo en <a class="link" id="linkVerif" href="verificar.html">la página de verificación</a> obtiene exactamente este código.</div>
     </div>
     <div class="row-k" style="margin-top:14px"><span>Número al azar: ronda de drand</span><a id="sRonda" class="link" target="_blank" rel="noopener"></a></div>
     <div class="row-k"><span>Semilla (randomness de la ronda)</span><code id="sSemilla"></code></div>
@@ -90,7 +90,7 @@
     <ol class="pasos">
       <li><b>La lista se publica antes.</b> Cada comentario es un boleto, con su huella SHA-256 publicada antes del sorteo.</li>
       <li><b>La ronda la fija el toque.</b> El número al azar es el de la ronda de drand que sale segundos después de tocar el botón. Hasta ese momento no existe.</li>
-      <li><b>Un cálculo público.</b> Cada boleto recibe un puntaje SHA-256(semilla:boleto). Se ordenan de menor a mayor y cada persona sale una sola vez, en su mejor boleto. Los 5 primeros ganan y los que siguen son suplentes.</li>
+      <li><b>Un cálculo público.</b> Cada boleto recibe un puntaje SHA-256(semilla:boleto). Se ordenan de menor a mayor y cada persona sale una sola vez, en su mejor boleto. <span id="pasoGanan">Los primeros ganan</span> y los que siguen son suplentes.</li>
       <li><b>Cualquiera lo repite.</b> La página de verificación rehace todo en tu navegador y tiene que dar el mismo código.</li>
     </ol>
   </section>
@@ -100,7 +100,7 @@
 <canvas id="confeti" aria-hidden="true"></canvas>
 
 <script src="sorteo-core.js?v=4"></script>
-<script src="sorteo-ui.js?v=4"></script>
+<script src="sorteo-ui.js?v=5"></script>
 <script>
 "use strict";
 const Core = window.SorteoCore, UI = window.SorteoUI, $ = UI.$;
@@ -117,11 +117,14 @@ async function init() {
   UI.renderPadron(st); UI.renderTablero(st);
   document.title = (st.cfg.titulo || "Sorteo") + " · " + (st.cfg.organizador || "Vesl Sorteos");
   if (st.cfg.fondo) { $("posterImg").src = st.cfg.fondo; $("posterImg").hidden = false; }
+  const nGan = Number(st.cfg.ganadores) || 0, nSup = Number(st.cfg.suplentes) || 0;
+  $("ganLbl").textContent = nGan === 1 ? "Ganador" : "Ganadores";
+  $("pasoGanan").textContent = nGan === 1 ? "El primero gana" : "Los " + UI.fmtN(nGan) + " primeros ganan";
   $("chips").innerHTML = [
     [UI.fmtN(st.personas.length), "personas"],
     ...(st.padron.criterio && st.padron.criterio.porComentario ? [[UI.fmtN(st.usuarios.length), "comentarios"]] : []),
-    [UI.fmtN(st.cfg.ganadores || 0), "ganadores"],
-    [UI.fmtN(st.cfg.suplentes || 0), "suplentes"]
+    [UI.fmtN(nGan), nGan === 1 ? "ganador" : "ganadores"],
+    [UI.fmtN(nSup), nSup === 1 ? "suplente" : "suplentes"]
   ].map(([n, t]) => '<span class="chip"><b>' + n + "</b>" + t + "</span>").join("");
   buscar = UI.buscador(st, () => posiciones);
   $("fechaRonda").textContent = UI.fmtFecha(st.fechaRonda, true) + " hs";
@@ -266,6 +269,7 @@ async function mostrar(res) {
   boletoDe = new Map(res.orden.map(p => [p.usuario, p.boleto]));
   $("sRonda").href = Core.urlRonda(st.ronda, st.cadena, "https://api.drand.sh");
   $("sRonda").textContent = "#" + st.ronda + " (" + st.cadena.id + "), publicada el " + UI.fmtFecha(st.fechaRonda, true) + " hs" + (st.vivo && !PRUEBA ? ", segundos después del toque" : "");
+  if (PRUEBA) { $("sRonda").removeAttribute("href"); $("sRonda").textContent = "ninguna: en el ensayo el número lo inventa el navegador"; }
   $("envivo").innerHTML = (PRUEBA ? "Ensayo" : '<i class="punto"></i>Sorteado en vivo') + " · " + UI.esc(UI.fmtFecha(res.cuando, true)) + " hs" + (st.vivo && !PRUEBA ? " · ronda #" + st.ronda : "");
   if (!PRUEBA && !st.vivo) $("go").classList.add("hidden");
   $("zonaResultado").classList.remove("hidden");
@@ -275,7 +279,7 @@ async function mostrar(res) {
     const slot = document.createElement("div");
     slot.className = "slot"; slot.style.animationDelay = (i * 90) + "ms";
     slot.innerHTML = '<div class="pos"><small>P</small>' + (i + 1) + '</div><div class="cuerpo"><div class="rodillo"><ul>' +
-      nombres.map(u => "<li>@" + UI.esc(u) + "</li>").join("") + '</ul></div><div class="det"></div></div>';
+      nombres.map(u => "<li" + (u.length > 18 ? ' class="largo"' : "") + ">@" + UI.esc(u) + "</li>").join("") + '</ul></div><div class="det"></div></div>';
     grid.appendChild(slot);
     return girar(slot, nombres, 350 + i * 420);
   });
@@ -307,11 +311,11 @@ function textoResultado(res) {
   const base = location.origin + location.pathname.replace(/[^/]*$/, "");
   const linea = (u, i) => (i + 1) + ". @" + u + (UI.linkComentario(st, u, boletoDe.get(u)) ? "  " + UI.linkComentario(st, u, boletoDe.get(u)) : "");
   return (PRUEBA ? "*** ENSAYO — ESTE RESULTADO NO VALE ***\n\n" : "") + (st.cfg.titulo || "Sorteo") + " · " + (st.cfg.organizador || "") +
-    "\n\nGANADORES:\n" + res.ganadores.map(linea).join("\n") +
+    "\n\n" + (res.ganadores.length === 1 ? "GANADOR" : "GANADORES") + ":\n" + res.ganadores.map(linea).join("\n") +
     "\n\nSUPLENTES (en orden):\n" + res.suplentes.map(linea).join("\n") +
     (st.cfg.reemplazos ? "\n\n" + st.cfg.reemplazos : "") +
     "\n\nCÓDIGO DEL SORTEO: " + res.codigo +
-    "\nParticipantes: " + st.personas.length + " personas" + (st.padron.criterio && st.padron.criterio.porComentario ? ", " + st.usuarios.length + " comentarios (una chance cada uno, nadie gana dos veces)" : "") + "\nRonda drand " + st.cadena.id + " #" + st.ronda + ": " + Core.urlRonda(st.ronda, st.cadena) +
+    "\nParticipantes: " + st.personas.length + " personas" + (st.padron.criterio && st.padron.criterio.porComentario ? ", " + st.usuarios.length + " comentarios (una chance cada uno, nadie gana dos veces)" : "") + (PRUEBA ? "\nRonda drand: ninguna (ensayo)" : "\nRonda drand " + st.cadena.id + " #" + st.ronda + ": " + Core.urlRonda(st.ronda, st.cadena)) +
     "\nSemilla: " + res.semilla + "\nHuella de la lista (SHA-256): " + st.hashCalc + "\nVerificalo: " + base + "verificar.html?" + (st.vivo && !PRUEBA ? "ronda=" + st.ronda + "&" : "") + "codigo=" + res.codigo;
 }
 
@@ -322,7 +326,7 @@ function bajarActa() {
   const filas = [
     ...(PRUEBA ? ["# ENSAYO;ESTE RESULTADO NO VALE"] : []), "# Sorteo;" + q(st.cfg.titulo), "# Reel;" + st.cfg.reel, "# Sorteado;" + UI.fmtFecha(res.cuando, true),
     "# Participantes;" + st.personas.length + " personas / " + st.usuarios.length + " boletos", "# Huella de la lista (SHA-256);" + st.hashCalc,
-    "# Ronda drand " + st.cadena.id + ";" + st.ronda, "# Semilla;" + res.semilla, "# Código del sorteo;" + res.codigo,
+    "# Ronda drand " + st.cadena.id + ";" + (PRUEBA ? "ninguna (ensayo)" : st.ronda), "# Semilla;" + res.semilla, "# Código del sorteo;" + res.codigo,
     "# Reemplazos;" + q(st.cfg.reemplazos || ""), "",
     ["puesto", "tipo", "usuario", "cumple los requisitos (control manual)", "link al comentario"].map(q).join(";")
   ];
@@ -343,9 +347,9 @@ function confeti(codigo) {
   const W = cv.width = innerWidth * dpr, H = cv.height = innerHeight * dpr;
   let a = parseInt(codigo.slice(0, 8), 16) >>> 0;
   const rnd = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const acento = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#e8582f";
-  const acento2 = getComputedStyle(document.documentElement).getPropertyValue("--accent2").trim() || "#d9462a";
-  const colores = ["#f3efe2", "#07090a", acento, acento2, "#4fc2b2", "#f3efe2"];
+  const acento = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#fdc400";
+  const acento2 = getComputedStyle(document.documentElement).getPropertyValue("--accent2").trim() || "#f0a000";
+  const colores = ["#f1eedc", "#090b11", acento, acento2, "#86cf78", "#f1eedc"];
   const ps = Array.from({ length: 170 }, (_, i) => ({
     x: (i % 2 ? rnd() * .35 : .65 + rnd() * .35) * W, y: H * (.55 + rnd() * .2),
     // Dos cañones desde los costados, cruzando hacia el centro.
