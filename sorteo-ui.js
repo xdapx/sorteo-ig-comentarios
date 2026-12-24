@@ -153,7 +153,8 @@
     const plural = n => n === 1 ? "" : "s";
     const datos = [];
     if (!sinTotales) datos.push(["comentarios leídos", fmtN(r.comentarios), ""]);
-    datos.push(["personas que comentaron", fmtN(r.personasQueComentaron), ""]);
+    if (sinTotales) datos.push(["comentarios en la publicación", fmtN(st.cfg.comentariosPublicacion || r.comentarios), "destaca"]);
+    else datos.push(["personas que comentaron", fmtN(r.personasQueComentaron), ""]);
     if (crit.porComentario && !sinTotales) datos.push(["comentarios que participan (una chance cada uno)", fmtN(st.usuarios.length), ""]);
     if (crit.menosLikes) {
       datos.push([
@@ -161,7 +162,7 @@
         fmtN(r.enElMinimo), "destaca"
       ]);
     }
-    datos.push(["personas en el sorteo", fmtN(r.participantes), "destaca"]);
+    if (!sinTotales) datos.push(["personas en el sorteo", fmtN(r.participantes), "destaca"]);
     // Los likes solo se muestran cuando deciden algo (criterio "menos likes"); en un sorteo al azar distraen.
     if (crit.menosLikes && r.masLikes) {
       const url = Core.urlComentario(st.cfg.reel, r.masLikes.id);
